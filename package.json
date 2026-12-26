@@ -1,0 +1,1 @@
+{ "name": "a11y-quick-check", "version": "1.0.0", "private": true, "description": "Accessibility quick check bookmarklet", "scripts": { "test": "node --test" }, "devDependencies": { "jsdom": "^24.1.3" }, "author": "Faijas Thacharakkal", "license": "MIT" }

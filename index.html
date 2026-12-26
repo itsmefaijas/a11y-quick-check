@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A11y Quick Check — accessibility bookmarklet</title>
+<meta name="description" content="A free bookmarklet that checks any web page for common accessibility problems: missing alt text, unlabeled form fields, low colour contrast, empty links and buttons, heading jumps and more.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>A11y Quick Check</h1><p>Find common accessibility problems on any page in one click</p></header>
+<main>
+<section class="card">
+  <h2>Install</h2>
+  <p>Drag this button to your bookmarks bar. Then open any website and click the bookmark.</p>
+  <p><a class="bm" id="bm" href="#">A11y check</a></p>
+  <p class="note">On a phone: copy the bookmarklet code below, add any page as a bookmark, then edit the bookmark and paste the code as its address.</p>
+  <div class="row"><button type="button" id="copy">Copy bookmarklet code</button><button class="primary" type="button" id="runHere">Try it on this page</button></div>
+  <p id="msg" class="note" aria-live="polite"></p>
+</section>
+<section class="card">
+  <h2>What it checks</h2>
+  <ul>
+    <li>Images without alt text</li><li>Form fields without a label (placeholders do not count)</li><li>Links and buttons with no readable name</li>
+    <li>Text with low colour contrast (WCAG AA: 4.5:1, or 3:1 for large text)</li><li>Heading levels that skip, and a missing h1</li>
+    <li>Missing page language and title, duplicate ids, iframes without a title</li>
+  </ul>
+  <p>Problems are outlined on the page (red for errors, orange for warnings). Click a problem in the list to jump to it. Click the bookmark again to clear everything. Nothing is sent anywhere.</p>
+</section>
+<section class="card demo" aria-labelledby="demoH">
+  <h2 id="demoH">Practice area with mistakes on purpose</h2>
+  <h4>This heading skips a level</h4>
+  <p class="faint">This grey text is hard to read.</p>
+  <img src="pixel.svg" width="40" height="40">
+  <p><input placeholder="Your email"></p>
+  <p><a href="#demoH"></a><button type="button"></button></p>
+</section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/a11y-quick-check">Source on GitHub</a> · MIT</footer>
+<script src="a11y.js"></script><script src="app.js"></script>
+</body></html>
