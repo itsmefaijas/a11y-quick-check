@@ -29,8 +29,29 @@
     <li>Images without alt text</li><li>Form fields without a label (placeholders do not count)</li><li>Links and buttons with no readable name</li>
     <li>Text with low colour contrast (WCAG AA: 4.5:1, or 3:1 for large text)</li><li>Heading levels that skip, and a missing h1</li>
     <li>Missing page language and title, duplicate ids, iframes without a title</li>
+    <li>Pages that block zooming, empty headings, a missing main landmark</li>
+    <li>Alt text that only repeats a file name, vague links like "click here"</li>
+    <li>Things you can tab to that screen readers cannot see, positive tabindex, small buttons</li>
+    <li>Videos and audio that play sound by themselves, tables without header cells</li>
   </ul>
-  <p>Problems are outlined on the page (red for errors, orange for warnings). Click a problem in the list to jump to it. Click the bookmark again to clear everything. Nothing is sent anywhere.</p>
+  <p>Each problem comes with a short fix and the WCAG rule it belongs to. In the panel you can show only errors or warnings, see the page's headings as an outline, copy a report to share, and move the panel to the other side.</p>
+  <p>Problems are outlined on the page (red for errors, orange for warnings). Click a problem in the list to jump to it. Click the bookmark again, or press Esc, to clear everything. Nothing is sent anywhere.</p>
+</section>
+<section class="card" id="paste">
+  <h2>Check your own HTML</h2>
+  <p>Paste the HTML of a page or a part of one. The check runs here in your browser. Colour contrast needs the real page, so use the bookmarklet for that.</p>
+  <label class="field"><span>HTML</span><textarea id="html" rows="8" spellcheck="false" placeholder="&lt;!doctype html&gt;&lt;html&gt;…"></textarea></label>
+  <div class="row"><button class="primary" type="button" id="checkHtml">Check this HTML</button><button type="button" id="copyRep" disabled>Copy the report</button></div>
+  <p id="pmsg" class="note" aria-live="polite" hidden></p>
+  <table id="pres" hidden><thead><tr><th>Problem</th><th>How to fix</th><th>WCAG</th></tr></thead><tbody></tbody></table>
+  <details id="pout" hidden><summary>Headings outline</summary><ul id="outline"></ul></details>
+</section>
+<section class="card" id="contrastBox">
+  <h2>Colour contrast checker</h2>
+  <div class="row"><label class="field"><span>Text colour</span><span class="pair"><input type="color" id="fgc" value="#5b6b80" aria-label="Pick text colour"><input id="fg" value="#5b6b80" spellcheck="false" aria-label="Text colour"></span></label><label class="field"><span>Background</span><span class="pair"><input type="color" id="bgc" value="#ffffff" aria-label="Pick background colour"><input id="bgv" value="#ffffff" spellcheck="false" aria-label="Background colour"></span></label></div>
+  <div class="sample" id="sample"><span class="big">Large text 24px</span> <span>Normal text at 16 pixels looks like this.</span></div>
+  <div class="stats" id="cres" aria-live="polite"></div>
+  <button type="button" id="swap">Swap colours</button>
 </section>
 <section class="card demo" aria-labelledby="demoH">
   <h2 id="demoH">Practice area with mistakes on purpose</h2>
@@ -38,7 +59,7 @@
   <p class="faint">This grey text is hard to read.</p>
   <img src="pixel.svg" width="40" height="40">
   <p><input placeholder="Your email"></p>
-  <p><a href="#demoH"></a><button type="button"></button></p>
+  <p><a href="#demoH"></a><button type="button"></button> <a href="#demoH">Click here</a> <span tabindex="2">Odd tab order</span></p>
 </section>
 </main>
 <footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/a11y-quick-check">Source on GitHub</a> · MIT · <a href="https://github.com/itsmefaijas">More projects</a></footer>
