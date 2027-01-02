@@ -40,4 +40,4 @@ A quick check catches common mistakes only. It cannot tell you whether alt text 
 
 ## License
 
-MIT © Faijas Thacharakkal
+MIT © Faijas · AutoTechServe
